@@ -34,10 +34,14 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main():
+    # Gate check, same as the bounty scorer: 1-1000 chars, not only whitespace.
+    text = RECIPE + "\n"
+    if not (1 <= len(text) <= 1000) or not text.strip():
+        raise ValueError(f"entry must be 1-1000 chars, got {len(text)}")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     # Trailing newline: 894 chars of recipe + 1 newline = 895 chars total.
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(RECIPE + "\n")
+        f.write(text)
 
 
 if __name__ == "__main__":
